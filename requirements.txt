@@ -1,3 +1,6 @@
-# No external dependencies required.
-# Uses Python 3 standard library only.
-# Optional: set GEMINI_API_KEY / OPENROUTER_API_KEY / GROQ_API_KEY for real LLM commentary & Q&A.
+# Local run (python3 server.py, or python3 -m unittest) is pure Python stdlib.
+# Vercel deploys app.py as a FastAPI ASGI app (see README "Deploy on Vercel"):
+# fastapi is required for the ASGI bridge and uvicorn[standard] provides the
+# ASGI/WebSocket server stack the Vercel Python runtime expects.
+fastapi
+uvicorn[standard]

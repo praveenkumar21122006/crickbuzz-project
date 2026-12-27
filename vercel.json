@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/index", "destination": "/index.html" },
+    { "source": "/match", "destination": "/match.html" },
+    { "source": "/leaderboard", "destination": "/leaderboard.html" },
+    { "source": "/stats", "destination": "/stats.html" },
+    { "source": "/insights", "destination": "/insights.html" },
+    { "source": "/how-it-works", "destination": "/how-it-works.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/profile", "destination": "/profile.html" }
+  ]
+}

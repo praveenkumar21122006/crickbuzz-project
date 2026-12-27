@@ -16,7 +16,7 @@ A real-time cricket match centre (mobile-first) with live ball-by-ball updates, 
 
 ## Tech stack
 
-- **Backend**: Python 3 standard library (asyncio HTTP + minimal RFC6455 WebSocket implementation). No external Python packages required.
+- **Backend**: Python 3 standard library (asyncio HTTP + minimal RFC6455 WebSocket implementation). No external Python packages required to run locally (`python3 server.py`). The optional Vercel entrypoint (`app.py`) wraps the same engine in FastAPI (`requirements.txt`).
 - **Storage**: SQLite (`krikbuzz.db`) for users, balls, predictions, chat and contact messages.
 - **Frontend**: Vanilla HTML/CSS/JS (mobile-first), served by the backend.
 - **AI**: Optional LLM via `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY`. Grounded deterministic fallback works with no keys.
@@ -34,6 +34,23 @@ On first run it creates `krikbuzz.db`, seeds:
 - demo match: `demo` (always live, 1 ball every 3 seconds; switches innings after 20 overs / 10 wickets and starts a fresh cycle after the second innings, so it loops forever and clears demo predictions each cycle)
 
 Open `http://127.0.0.1:8000/`.
+
+## Deploy on Vercel
+
+This repo is ready to import as a Vercel project (Git integration or `vercel --prod`):
+
+- **`app.py`** is the ASGI entrypoint (`app = FastAPI(...)`). Vercel detects FastAPI from `requirements.txt` (`fastapi` plus `uvicorn[standard]` for WebSockets) on Python 3.12. `app.py` keeps the stdlib engine in `server.py` untouched: HTTP requests are bridged into `server.handle_http` (same routes, auth, validation, CORS and errors), and `/ws` is served through FastAPI's native WebSocket support backed by the same `server.hub` (replay of missed balls, `hello` snapshot, live fan-out, chat/over-complete broadcasts).
+- **Static site**: `public/` is served from Vercel's CDN at the root URL. `vercel.json` rewrites the clean URLs (`/stats`, `/insights`, `/how-it-works`, `/about`, `/profile`, `/match`, `/leaderboard`) to their `.html` pages, and `app.py` redirects them if they ever reach the function. All `.html` links and the PWA precache list keep working as-is.
+- **Serverless-friendly simulator**: every request (and a lightweight ticker while an instance is warm or a WebSocket is connected) generates any demo balls whose 3-second slot has passed, capped at 12 catch-up balls per tick. Admin `simulate` start/stop/one actions still work.
+- **Storage caveat**: Vercel Functions have an ephemeral filesystem, so `DB_PATH` defaults to `/tmp/krikbuzz.db` there (`app.py` sets it before importing `server`); the local run keeps `krikbuzz.db`. The seeded admin, demo match, signups, predictions and chat live per warm instance and reset on a cold start or if a different instance serves the request. That is fine for a public demo; for durable production data, point storage at a hosted database (Postgres/LibSQL) and use Redis pub/sub to fan out across instances. WebSocket connections follow the plan's function duration limit, and the frontend already reconnects with `since` to replay missed balls.
+
+Local check of the Vercel entrypoint (optional; `python3 server.py` needs no packages):
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app --port 8000
+```
 
 ## Website pages
 

@@ -1,3 +1,10 @@
 __pycache__/
 *.py[cod]
 *.db
+*.db-wal
+*.db-shm
+.vercel/
+.venv/
+venv/
+.env
+.env.*
