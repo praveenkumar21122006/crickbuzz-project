@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Krikbuzz works · Krikbuzz Live</title>
+  <meta name="description" content="How Krikbuzz Live works: live ball-by-ball scoring, over prediction rules, fan chat limits, grounded AI and offline support — explained step by step." />
+  <meta name="theme-color" content="#0b0f0c" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="site-body">
+  <div class="app site">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Krikbuzz Live home">
+        <span class="brand-mark" aria-hidden="true"><span class="ball-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <span class="brand-tag">Every ball. Every fan. Right now.</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+        <a class="nav-link" href="/stats.html?match=demo" data-match-link="/stats.html">Stats</a>
+        <a class="nav-link" href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+        <a class="nav-link" href="/insights.html?match=demo" data-match-link="/insights.html">Insights</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="user-chip" data-auth-chip>
+          <button class="btn btn-ghost" type="button" data-auth-open="login">Sign in</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero card">
+        <div class="page-hero-copy">
+          <p class="eyebrow">The match-night playbook</p>
+          <h1 class="page-title">How Krikbuzz works</h1>
+          <p class="page-sub">From first sign-up to the final over: how the live feed, predictions, chat and AI fit together.</p>
+          <p class="page-match-line">Free to play · one ball every 3 seconds on the demo match · no app install required</p>
+        </div>
+        <div class="page-hero-side">
+          <div class="match-badge">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>LIVE NOW</span>
+          </div>
+          <div class="hero-side-actions">
+            <a class="btn btn-primary" href="/match.html?match=demo">Open match centre →</a>
+            <button class="btn btn-ghost" type="button" data-auth-open="signup">Create free account</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEPS -->
+      <section class="section" aria-labelledby="stepsTitle">
+        <div class="section-head">
+          <p class="eyebrow">Four steps</p>
+          <h2 class="section-title" id="stepsTitle">From fan to leaderboard in a minute</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="card step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Create a free fan account</h3>
+            <p class="step-text">Sign up in seconds with your name, email and a password. Your session carries across every page, so you stay signed in on the match centre, leaderboard and stats.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Follow the match live</h3>
+            <p class="step-text">Watch the scoreboard, ball-by-ball feed and over-by-over stats update in real time. Read grounded insights or ask the AI about the score, top scorer, run rate or last ball.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Call the next over</h3>
+            <p class="step-text">Pick the runs bucket — <strong>0–5</strong>, <strong>6–10</strong> or <strong>11+</strong> — before the next over starts. One pick per fan per over. Your call locks the moment the first ball of that over is bowled.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Watch it score live</h3>
+            <p class="step-text">When the over ends it is scored automatically: 10 points for the exact bucket, 3 for one bucket away, 0 otherwise. The leaderboard and your fan profile update right away.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCORING -->
+      <section class="section" aria-labelledby="scoringTitle">
+        <div class="section-head">
+          <p class="eyebrow">Scoring</p>
+          <h2 class="section-title" id="scoringTitle">Scoring, in plain numbers</h2>
+          <p class="panel-sub">Runs in an over include runs off the bat plus wides and no-balls. Every over is bucketed the same way.</p>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card card">
+            <span class="rule-points">+10</span>
+            <div>
+              <h3 class="rule-title">Exact bucket</h3>
+              <p class="rule-text">You call 6–10 and the over goes for 6, 7, 8, 9 or 10 runs.</p>
+            </div>
+          </div>
+          <div class="rule-card card">
+            <span class="rule-points partial">+3</span>
+            <div>
+              <h3 class="rule-title">One bucket away</h3>
+              <p class="rule-text">Close call: 0–5 vs 6–10, or 6–10 vs 11+. Two buckets away scores 0.</p>
+            </div>
+          </div>
+          <div class="rule-card card">
+            <span class="rule-points zero">0</span>
+            <div>
+              <h3 class="rule-title">Missed the over</h3>
+              <p class="rule-text">Wrong bucket, no pick locked before the over started, or a two-bucket miss.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card example-card">
+          <div>
+            <p class="eyebrow">Worked example</p>
+            <h3 class="panel-title">Over 14 finishes with 8 runs — bucket 6–10</h3>
+            <p class="panel-sub">Wides and no-balls count towards the over total, but only legal deliveries count towards the six balls in an over.</p>
+          </div>
+          <div class="example-picks">
+            <div class="example-pick exact"><span>Called 6–10</span><strong>+10 pts</strong></div>
+            <div class="example-pick near"><span>Called 0–5 or 11+</span><strong>+3 pts</strong></div>
+            <div class="example-pick miss"><span>Called the opposite side</span><strong>0 pts</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEEP DIVE -->
+      <section class="section" aria-labelledby="detailsTitle">
+        <div class="section-head">
+          <p class="eyebrow">Under the hood</p>
+          <h2 class="section-title" id="detailsTitle">Built for the whole match night</h2>
+        </div>
+        <div class="detail-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Live feed that survives drops</h3>
+            <p>Every ball has a sequence number. If your connection drops mid-over, reconnect and the server replays every ball you missed in order before streaming live ones again.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3>Predictions lock when the over starts</h3>
+            <p>Predictions are for the next over only. As soon as the first ball is bowled, the database rejects late picks — no editing after the fact, and one pick per fan per over.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💬</div>
+            <h3>Fan chat with guard rails</h3>
+            <p>Messages appear live over WebSocket. Abuse is blocked by moderation before it posts, and each fan is limited to 5 messages every 10 seconds so the chat stays readable.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🤖</div>
+            <h3>AI that sticks to the data</h3>
+            <p>Per-ball commentary is generated from that delivery's data only. Ask the match answers from stored match facts and says “I can't answer that” when the data doesn't cover it.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Stats and insights for every ball</h3>
+            <p>Batting and bowling scorecards, over-by-over momentum and grounded match stories are all computed directly from stored ball-by-ball data — no manual stat entry.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📲</div>
+            <h3>Installable and offline-friendly</h3>
+            <p>Krikbuzz is a Progressive Web App: add it to your home screen and keep the shell plus your last cached scorecard or leaderboard snapshot available when the network drops.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faqTitle">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2 class="section-title" id="faqTitle">Frequently asked</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is Krikbuzz free to play?</summary>
+            <p>Yes. Create a fan account with just a name, email and password. There is nothing to install — and you can add the site to your home screen as a PWA if you want the app feel.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When exactly does a prediction lock?</summary>
+            <p>A prediction locks the moment the first ball (legal or not) of that over is bowled. Before that, the pick sits as “locked” in your profile waiting for the over to start; once the over begins, late picks are rejected.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I change a prediction after I make it?</summary>
+            <p>No. You get one pick per over, and it can't be edited once submitted — that keeps the leaderboard fair. Make sure the over number matches the next over shown in the match centre.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I lose connection mid-over?</summary>
+            <p>The match centre remembers the last ball it saw. When it reconnects, it asks the server for every ball since then and replays them in order before live updates resume, so you don't miss a delivery.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is the fan chat moderated?</summary>
+            <p>Yes. Messages are checked server-side before they post; abusive messages are rejected with an error, and there is a rate limit of 5 messages per 10 seconds per fan.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the AI invent stats?</summary>
+            <p>No. Commentary and Ask-the-match answers come from stored ball data and computed match facts. If a question can't be answered from that data, the assistant refuses instead of guessing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the demo match keep going?</summary>
+            <p>The demo match simulates one ball every three seconds, 24/7. It switches innings after 20 overs or 10 wickets, and once the second innings finishes it starts a fresh cycle — so there is always a live match to try.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the leaderboard work for multiple matches?</summary>
+            <p>The website and API are match-aware — every page accepts a <code>?match=&lt;id&gt;</code> parameter and links keep it in sync. The demo ships with one always-live match, so all pages point at it by default.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-band" aria-labelledby="howCtaTitle">
+        <div>
+          <p class="eyebrow">You're ready</p>
+          <h2 class="section-title" id="howCtaTitle">The next over is about to start</h2>
+          <p class="panel-sub">Open the match centre, see the live score and lock your first call before the ball is bowled.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/match.html?match=demo#predictions">Make a prediction →</a>
+          <a class="btn btn-ghost btn-lg" href="/leaderboard.html?match=demo">See the leaderboard</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <p class="footer-tag">Every ball. Every fan. Right now.</p>
+          <p class="footer-blurb">A real-time cricket match centre with a live ball-by-ball feed, over predictions, moderated fan chat, match stats and grounded AI.</p>
+        </div>
+        <nav class="footer-col" aria-label="Play">
+          <h3>Play</h3>
+          <a href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+          <a href="/match.html?match=demo#predictions" data-match-link="/match.html" data-match-hash="#predictions">Predictions</a>
+          <a href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+          <a href="/stats.html?match=demo" data-match-link="/stats.html">Match stats</a>
+          <a href="/insights.html?match=demo" data-match-link="/insights.html">Insights</a>
+        </nav>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="/how-it-works.html">How it works</a>
+          <a href="/about.html">About</a>
+          <a href="/about.html#contact">Contact</a>
+          <a href="/profile.html">Your profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Krikbuzz Live</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Real-time cricket match centre</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Demo admin: <code>admin@krikbuzz.com</code> / <code>admin123</code></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/common.js"></script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); }); }</script>
+</body>
+</html>

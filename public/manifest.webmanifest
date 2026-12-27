@@ -1,0 +1,23 @@
+{
+  "name": "Krikbuzz Live",
+  "short_name": "Krikbuzz",
+  "description": "Real-time cricket match centre: live score, ball-by-ball feed, over predictions, fan chat and grounded Ask-the-match AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f0c",
+  "theme_color": "#0b0f0c",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Live match centre", "url": "/match.html?match=demo" },
+    { "name": "Match stats", "url": "/stats.html?match=demo" },
+    { "name": "Leaderboard", "url": "/leaderboard.html?match=demo" },
+    { "name": "Match insights", "url": "/insights.html?match=demo" },
+    { "name": "Your profile", "url": "/profile.html" }
+  ]
+}

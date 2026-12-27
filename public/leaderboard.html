@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leaderboard · Krikbuzz Live</title>
+  <meta name="description" content="Krikbuzz Live prediction leaderboard — see who is calling every over right." />
+  <meta name="theme-color" content="#0b0f0c" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="site-body">
+  <div class="app site">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Krikbuzz Live home">
+        <span class="brand-mark" aria-hidden="true"><span class="ball-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <span class="brand-tag">Every ball. Every fan. Right now.</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/match.html?match=demo">Match centre</a>
+        <a class="nav-link" href="/stats.html?match=demo">Stats</a>
+        <a class="nav-link active" href="/leaderboard.html?match=demo" aria-current="page">Leaderboard</a>
+        <a class="nav-link" href="/insights.html?match=demo">Insights</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="user-chip" data-auth-chip>
+          <button class="btn btn-ghost" type="button" data-auth-open="login">Sign in</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero card">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Prediction league</p>
+          <h1 class="page-title">Leaderboard</h1>
+          <p class="page-sub" id="lbMatchTitle">Loading match…</p>
+          <p class="page-match-line" id="lbMatchSub"></p>
+        </div>
+        <div class="page-hero-side">
+          <div class="match-badge">
+            <span class="pulse" aria-hidden="true"></span>
+            <span id="lbLivePill">LIVE</span>
+          </div>
+          <button class="btn btn-ghost" id="refreshLb" type="button">↻ Refresh</button>
+          <a class="btn btn-primary" href="/match.html?match=demo#predictions" data-match-link="/match.html" data-match-hash="#predictions">Make a prediction →</a>
+        </div>
+      </section>
+
+      <section class="rules-grid" aria-label="How scoring works">
+        <div class="rule-card card">
+          <span class="rule-points">+10</span>
+          <div>
+            <h2 class="rule-title">Exact bucket</h2>
+            <p class="rule-text">You call 6–10 and the over goes for 6 to 10 runs.</p>
+          </div>
+        </div>
+        <div class="rule-card card">
+          <span class="rule-points partial">+3</span>
+          <div>
+            <h2 class="rule-title">One bucket away</h2>
+            <p class="rule-text">Close call: 0–5 vs 6–10, or 6–10 vs 11+.</p>
+          </div>
+        </div>
+        <div class="rule-card card">
+          <span class="rule-points zero">0</span>
+          <div>
+            <h2 class="rule-title">Missed the over</h2>
+            <p class="rule-text">Wrong bucket, or no prediction locked before the over started.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="boardTitle">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">Live standings</p>
+            <h2 class="section-title" id="boardTitle">Fans on the board</h2>
+          </div>
+          <span class="panel-meta" id="lbUpdated" aria-live="polite">Updated just now</span>
+        </div>
+        <p class="form-error" id="lbError" role="alert"></p>
+        <div class="card lb-board" id="lbBoard" aria-live="polite" aria-busy="true">
+          <div class="lb-head" aria-hidden="true">
+            <span>Rank</span><span>Fan</span><span>Exact</span><span>Picks</span><span>Points</span>
+          </div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div>
+          <p class="eyebrow">Don't just watch</p>
+          <h2 class="section-title">Think you can read the next over?</h2>
+          <p class="panel-sub">Predictions lock as soon as the over starts. Get yours in early and watch your name climb this board live.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/match.html?match=demo" data-match-link="/match.html">Open match centre</a>
+          <button class="btn btn-ghost btn-lg" type="button" data-auth-open="signup">Create free account</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <p class="footer-tag">Every ball. Every fan. Right now.</p>
+          <p class="footer-blurb">A real-time cricket match centre with a live ball-by-ball feed, over predictions, moderated fan chat, match stats and grounded AI.</p>
+        </div>
+        <nav class="footer-col" aria-label="Play">
+          <h3>Play</h3>
+          <a href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+          <a href="/match.html?match=demo#predictions" data-match-link="/match.html" data-match-hash="#predictions">Predictions</a>
+          <a href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+          <a href="/stats.html?match=demo" data-match-link="/stats.html">Match stats</a>
+          <a href="/insights.html?match=demo" data-match-link="/insights.html">Insights</a>
+        </nav>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="/how-it-works.html">How it works</a>
+          <a href="/about.html">About</a>
+          <a href="/about.html#contact">Contact</a>
+          <a href="/profile.html">Your profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Krikbuzz Live</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Leaderboard refreshes every 10 seconds</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Demo admin: <code>admin@krikbuzz.com</code> / <code>admin123</code></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/leaderboard.js"></script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); }); }</script>
+</body>
+</html>

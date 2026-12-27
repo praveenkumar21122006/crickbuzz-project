@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Match stats &amp; scorecard · Krikbuzz Live</title>
+  <meta name="description" content="Live cricket match stats: full batting and bowling scorecard, boundaries, dot balls and over-by-over momentum, all computed from every ball." />
+  <meta name="theme-color" content="#0b0f0c" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="site-body">
+  <div class="app site">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Krikbuzz Live home">
+        <span class="brand-mark" aria-hidden="true"><span class="ball-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <span class="brand-tag">Every ball. Every fan. Right now.</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+        <a class="nav-link active" href="/stats.html?match=demo" data-match-link="/stats.html" aria-current="page">Stats</a>
+        <a class="nav-link" href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+        <a class="nav-link" href="/insights.html?match=demo" data-match-link="/insights.html">Insights</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="user-chip" data-auth-chip>
+          <button class="btn btn-ghost" type="button" data-auth-open="login">Sign in</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero card">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Ball-by-ball numbers</p>
+          <h1 class="page-title">Match stats</h1>
+          <p class="page-sub" id="statsMatchTitle">Loading match…</p>
+          <p class="page-match-line" id="statsMatchSub"></p>
+        </div>
+        <div class="page-hero-side">
+          <div class="match-badge">
+            <span class="pulse" aria-hidden="true"></span>
+            <span id="statsLivePill">LIVE</span>
+          </div>
+          <div class="hero-side-actions">
+            <button class="btn btn-ghost" id="refreshStats" type="button">↻ Refresh</button>
+            <a class="btn btn-primary" id="statsInsightsLink" href="/insights.html?match=demo" data-match-link="/insights.html">Read insights →</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="form-error" id="statsError" role="alert"></p>
+
+      <section class="stats-strip-wrap" aria-label="Innings summary">
+        <div class="stat-strip stat-strip-6" id="statsStrip" aria-live="polite">
+          <div class="stat-cell"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="stat-cell"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="stat-cell"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="stat-cell"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="stat-cell"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="stat-cell"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line"></div></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="scorecardTitle">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">Full scorecard</p>
+            <h2 class="section-title" id="scorecardTitle">Batting &amp; bowling</h2>
+          </div>
+          <span class="panel-meta" id="statsUpdated" aria-live="polite">Loading…</span>
+        </div>
+        <div id="scorecard" class="sc-stack" aria-live="polite" aria-busy="true">
+          <div class="card sc-card">
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="momentumTitle">
+        <div class="section-head">
+          <p class="eyebrow">Momentum</p>
+          <h2 class="section-title" id="momentumTitle">Over by over</h2>
+          <p class="panel-sub">Every bar is one over of runs. Red bars mark overs that included a wicket.</p>
+        </div>
+        <div id="momentum" class="sc-stack" aria-live="polite"></div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="statsCtaTitle">
+        <div>
+          <p class="eyebrow">Numbers into points</p>
+          <h2 class="section-title" id="statsCtaTitle">Think the next over goes big?</h2>
+          <p class="panel-sub">Call 0–5, 6–10 or 11+ runs before the over starts. Exact bucket is worth 10 points, one bucket away is worth 3.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/match.html?match=demo#predictions" data-match-link="/match.html" data-match-hash="#predictions">Predict the next over →</a>
+          <a class="btn btn-ghost btn-lg" href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">See the leaderboard</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <p class="footer-tag">Every ball. Every fan. Right now.</p>
+          <p class="footer-blurb">A real-time cricket match centre with a live ball-by-ball feed, over predictions, moderated fan chat, match stats and grounded AI.</p>
+        </div>
+        <nav class="footer-col" aria-label="Play">
+          <h3>Play</h3>
+          <a href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+          <a href="/match.html?match=demo#predictions" data-match-link="/match.html" data-match-hash="#predictions">Predictions</a>
+          <a href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+          <a href="/stats.html?match=demo" data-match-link="/stats.html">Match stats</a>
+          <a href="/insights.html?match=demo" data-match-link="/insights.html">Insights</a>
+        </nav>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="/how-it-works.html">How it works</a>
+          <a href="/about.html">About</a>
+          <a href="/about.html#contact">Contact</a>
+          <a href="/profile.html">Your profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Krikbuzz Live</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Real-time cricket match centre</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Demo admin: <code>admin@krikbuzz.com</code> / <code>admin123</code></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/stats.js"></script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); }); }</script>
+</body>
+</html>

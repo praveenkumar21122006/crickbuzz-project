@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krikbuzz Live — Every ball. Every fan. Right now.</title>
+  <meta name="description" content="Krikbuzz Live is a real-time cricket match centre: live score, ball-by-ball feed, over predictions, fan chat and Ask the match AI." />
+  <meta name="theme-color" content="#0b0f0c" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <script>if (new URLSearchParams(location.search).has('match')) location.replace('/match.html' + location.search + location.hash);</script>
+</head>
+<body class="site-body">
+  <div class="app site">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Krikbuzz Live home">
+        <span class="brand-mark" aria-hidden="true"><span class="ball-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <span class="brand-tag">Every ball. Every fan. Right now.</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link active" href="/" aria-current="page">Home</a>
+        <a class="nav-link" href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+        <a class="nav-link" href="/stats.html?match=demo" data-match-link="/stats.html">Stats</a>
+        <a class="nav-link" href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+        <a class="nav-link" href="/insights.html?match=demo" data-match-link="/insights.html">Insights</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="user-chip" data-auth-chip>
+          <button class="btn btn-ghost" type="button" data-auth-open="login">Sign in</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Live cricket, reimagined</p>
+          <h1 class="hero-title" id="heroTitle">Every ball.<br />Every fan.<br /><span class="grad-text">Right now.</span></h1>
+          <p class="hero-sub">Krikbuzz Live is the match centre fans keep open all innings — ball-by-ball updates in real time, over predictions worth bragging about, moderated fan chat, and an AI that answers only from the scorecard.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/match.html?match=demo">Open live match centre →</a>
+            <a class="btn btn-ghost btn-lg" href="/leaderboard.html?match=demo">See leaderboard</a>
+          </div>
+          <ul class="hero-points">
+            <li>One ball every 3 seconds, looping forever</li>
+            <li>Dropped off? Missed balls replay on reconnect</li>
+            <li>Free to play — create a fan account in seconds</li>
+          </ul>
+        </div>
+
+        <div class="hero-card" id="heroLiveCard" aria-live="polite" aria-busy="true">
+          <div class="skeleton skeleton-pill"></div>
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-score"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+        </div>
+      </section>
+
+      <!-- STAT STRIP -->
+      <section class="stat-strip" aria-label="Krikbuzz at a glance">
+        <div class="stat-cell">
+          <span class="stat-big">3<span class="stat-unit">s</span></span>
+          <span class="stat-small">between every live ball</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-big">10<span class="stat-unit">pts</span></span>
+          <span class="stat-small">for calling the exact over bucket</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-big">3<span class="stat-unit">pts</span></span>
+          <span class="stat-small">for landing one bucket away</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-big">5<span class="stat-unit">/10s</span></span>
+          <span class="stat-small">chat limit, with AI moderation</span>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features" aria-labelledby="featuresTitle">
+        <div class="section-head">
+          <p class="eyebrow">Built for match nights</p>
+          <h2 class="section-title" id="featuresTitle">Everything a fan needs, on one screen</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Real-time ball feed</h3>
+            <p>Every delivery lands on every phone within a second. Score, overs (legal balls only) and run rate are computed from the ball data itself.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎯</div>
+            <h3>Predict the next over</h3>
+            <p>Call 0–5, 6–10 or 11+ runs before the over starts. Exact bucket scores 10 points, one away scores 3. One pick per fan per over.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💬</div>
+            <h3>Fan chat, kept clean</h3>
+            <p>React ball by ball in real time. AI moderation blocks abuse before it posts, and a rate limit keeps the chat readable.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🤖</div>
+            <h3>Ask the match</h3>
+            <p>Who's the top scorer? What's the run rate? Answers come straight from stored match data — and it refuses what the data can't answer.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📡</div>
+            <h3>Never miss a ball</h3>
+            <p>Lost network in the middle of an over? On reconnect, the server replays every missed ball in order before streaming live ones.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎙️</div>
+            <h3>Grounded AI commentary</h3>
+            <p>One line of commentary per ball, generated from that delivery's data only — and it never blocks the live feed.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- MATCHES -->
+      <section class="section" id="matches" aria-labelledby="matchesTitle">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">On right now</p>
+            <h2 class="section-title" id="matchesTitle">Matches</h2>
+          </div>
+          <span class="panel-meta" id="matchCount">Loading…</span>
+        </div>
+        <div class="match-grid" id="matchGrid" aria-live="polite">
+          <div class="card match-card loading-card">
+            <div class="skeleton skeleton-pill"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-score"></div>
+          </div>
+          <div class="card match-card loading-card">
+            <div class="skeleton skeleton-pill"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-score"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP FANS -->
+      <section class="section" id="top-fans" aria-labelledby="fansTitle">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">Prediction league</p>
+            <h2 class="section-title" id="fansTitle">Top fans</h2>
+          </div>
+          <a class="btn btn-ghost small" href="/leaderboard.html?match=demo">Full leaderboard →</a>
+        </div>
+        <div class="card home-board" id="homeBoard" aria-live="polite">
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+        </div>
+      </section>
+
+      <!-- EXPLORE -->
+      <section class="section" id="explore" aria-labelledby="exploreTitle">
+        <div class="section-head">
+          <p class="eyebrow">Go deeper</p>
+          <h2 class="section-title" id="exploreTitle">Explore Krikbuzz</h2>
+        </div>
+        <div class="explore-grid">
+          <a class="card explore-card" href="/stats.html?match=demo" data-match-link="/stats.html">
+            <span class="explore-icon" aria-hidden="true">📊</span>
+            <span class="explore-title">Match stats</span>
+            <span class="explore-text">Full batting and bowling scorecard, over-by-over momentum and innings totals, recomputed every 10 seconds.</span>
+            <span class="explore-go">Open stats →</span>
+          </a>
+          <a class="card explore-card" href="/insights.html?match=demo" data-match-link="/insights.html">
+            <span class="explore-icon" aria-hidden="true">📰</span>
+            <span class="explore-title">Match insights</span>
+            <span class="explore-text">Top scorer, bowling watch, momentum over and prediction-league stories — written only from stored ball data.</span>
+            <span class="explore-go">Read insights →</span>
+          </a>
+          <a class="card explore-card" href="/how-it-works.html">
+            <span class="explore-icon" aria-hidden="true">🧭</span>
+            <span class="explore-title">How it works</span>
+            <span class="explore-text">The playbook: prediction rules, worked examples, live-feed reconnects, chat guard rails and grounded AI.</span>
+            <span class="explore-go">See the playbook →</span>
+          </a>
+          <a class="card explore-card" href="/profile.html">
+            <span class="explore-icon" aria-hidden="true">👤</span>
+            <span class="explore-title">Your profile</span>
+            <span class="explore-text">Track your prediction points, exact-call accuracy, rank per match and every recent pick in one place.</span>
+            <span class="explore-go">Open profile →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-band" aria-labelledby="ctaTitle">
+        <div>
+          <p class="eyebrow">Free to play</p>
+          <h2 class="section-title" id="ctaTitle">Ready to call the next over?</h2>
+          <p class="panel-sub">Create a fan account, lock your prediction before the over starts, and climb the leaderboard while the match runs live.</p>
+        </div>
+        <div class="cta-actions" id="ctaSignupWrap">
+          <button class="btn btn-primary btn-lg" type="button" data-auth-open="signup">Create free account</button>
+          <a class="btn btn-ghost btn-lg" href="/match.html?match=demo">Watch live</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">KRIKBUZZ <span class="live-pill">LIVE</span></span>
+          <p class="footer-tag">Every ball. Every fan. Right now.</p>
+          <p class="footer-blurb">A real-time cricket match centre with a live ball-by-ball feed, over predictions, moderated fan chat, match stats and grounded AI.</p>
+        </div>
+        <nav class="footer-col" aria-label="Play">
+          <h3>Play</h3>
+          <a href="/match.html?match=demo" data-match-link="/match.html">Match centre</a>
+          <a href="/match.html?match=demo#feed" data-match-link="/match.html" data-match-hash="#feed">Ball-by-ball feed</a>
+          <a href="/match.html?match=demo#predictions" data-match-link="/match.html" data-match-hash="#predictions">Predictions</a>
+          <a href="/match.html?match=demo#chat" data-match-link="/match.html" data-match-hash="#chat">Fan chat</a>
+          <a href="/match.html?match=demo#ask" data-match-link="/match.html" data-match-hash="#ask">Ask the match</a>
+          <a href="/leaderboard.html?match=demo" data-match-link="/leaderboard.html">Leaderboard</a>
+        </nav>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="/stats.html?match=demo" data-match-link="/stats.html">Match stats</a>
+          <a href="/insights.html?match=demo" data-match-link="/insights.html">Match insights</a>
+          <a href="/how-it-works.html">How it works</a>
+          <a href="/about.html">About</a>
+          <a href="/about.html#contact">Contact</a>
+          <a href="/profile.html">Your profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Krikbuzz Live</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Real-time cricket match centre</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Demo admin: <code>admin@krikbuzz.com</code> / <code>admin123</code></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/home.js"></script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); }); }</script>
+</body>
+</html>
